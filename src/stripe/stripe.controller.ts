@@ -3,6 +3,8 @@ import Stripe from 'stripe';
 
 import { OrdersService } from 'src/orders/orders.service';
 import { STRIPE_CLIENT } from './stripe.constants';
+import { SkipThrottle } from '@nestjs/throttler';
+@SkipThrottle()
 @Controller('webhooks')
 export class StripeController {
 
@@ -12,10 +14,10 @@ export class StripeController {
     ){}
 
     @Post('stripe')
-    @HttpCode(HttpStatus.OK) // <-- Fuerza el código 200 OK de forma nativa para Stripe
+    @HttpCode(HttpStatus.OK) 
     async handleStripeWebhook(
         @Headers('stripe-signature') signature: string,
-        @Req() request: any, // Captura el request con el buffer crudo
+        @Req() request: any, 
     ) {
         if (!signature) {
             throw new BadRequestException('Missing stripe signature');

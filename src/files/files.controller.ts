@@ -15,10 +15,11 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';
 import { diskStorage } from 'multer';
 import { FilesService } from './files.service';
-
+import { SkipThrottle } from '@nestjs/throttler';
 import { fileFilter, fileNamer } from './helpers';
 
 @ApiTags('Files - Get and Upload')
+@SkipThrottle()
 @Controller('files')
 export class FilesController {
   constructor(

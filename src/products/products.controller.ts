@@ -16,7 +16,6 @@ import { Product } from './entities/product.entity';
 import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
-
 import { Auth } from '../auth/decorators';
 import { ValidRoles } from '../auth/interfaces';
 import { ProductPaginationDto } from './dto/product-pagination.dto';
@@ -45,7 +44,6 @@ export class ProductsController {
   @Get()
   @UseInterceptors(CacheInterceptor)
   findAll(@Query() paginationDto: ProductPaginationDto) {
-    // console.log(paginationDto)
     return this.productsService.findAll(paginationDto);
   }
 
