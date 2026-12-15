@@ -24,7 +24,7 @@ export class AddItemToShoppingCardDto{
 
 export class ShoppingCardItemDto{
 
-    productId:string;
+    cardItemId:string;
 
     productTitle:string;
 
