@@ -1,10 +1,11 @@
 import { User } from "src/auth/entities/user.entity";
-import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { CardStatus } from "../enum/card-status.enum";
+import { CardItem } from "./card-item.entity";
 
 
 @Entity('card')
-export class CardEntity{
+export class Card{
 
     @PrimaryGeneratedColumn('uuid',{name:'card_id'})
     id:string;
@@ -23,5 +24,8 @@ export class CardEntity{
     @ManyToOne(()=>User,(user)=>user.cards, { onDelete:'CASCADE' })
     @JoinColumn({name:'user_id',referencedColumnName:'id'})
     user:User;
+
+    @OneToMany(()=>CardItem,(cardItem)=>cardItem.card)
+    cardItem:CardItem;
 
 }

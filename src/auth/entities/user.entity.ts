@@ -3,7 +3,7 @@ import { BeforeInsert, BeforeUpdate, Column, Entity, Index, OneToMany, PrimaryGe
 import { RefreshToken } from './refresh_tokens.entity';
 import { Order } from 'src/orders/entities/order.entity';
 import { AddressEntity } from 'src/shipping-address/entities/address.entity';
-import { CardEntity } from 'src/shopping-card/entities/card.entity';
+import { Card } from 'src/shopping-card/entities/card.entity';
 
 
 @Entity('users')
@@ -62,8 +62,8 @@ export class User {
     @OneToMany(()=>AddressEntity,(addressEntity)=>addressEntity.user)
     addresses:AddressEntity[];
 
-    @OneToMany(()=>CardEntity,(cardEntity)=>cardEntity.user)
-    cards:CardEntity[];
+    @OneToMany(()=>Card,(cardEntity)=>cardEntity.user)
+    cards:Card[];
 
     @BeforeInsert()
     checkFieldsBeforeInsert() {
