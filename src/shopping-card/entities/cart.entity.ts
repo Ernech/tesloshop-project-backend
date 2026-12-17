@@ -1,17 +1,17 @@
 import { User } from "src/auth/entities/user.entity";
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
-import { CardStatus } from "../enum/card-status.enum";
-import { CardItem } from "./card-item.entity";
+import { CartStatus } from "../enum/cart-status.enum";
+import { CartItem } from "./cart-item.entity";
 
 
-@Entity('card')
-export class Card{
+@Entity('cart')
+export class Cart{
 
-    @PrimaryGeneratedColumn('uuid',{name:'card_id'})
+    @PrimaryGeneratedColumn('uuid',{name:'cart_id'})
     id:string;
 
-    @Column({name:'status',default:CardStatus.ACTIVE})
-    status:CardStatus;
+    @Column({name:'status',default:CartStatus.ACTIVE})
+    status:CartStatus;
 
     
     @CreateDateColumn({
@@ -25,7 +25,7 @@ export class Card{
     @JoinColumn({name:'user_id',referencedColumnName:'id'})
     user:User;
 
-    @OneToMany(()=>CardItem,(cardItem)=>cardItem.card)
-    cardItem:CardItem;
+    @OneToMany(()=>CartItem,(cardItem)=>cardItem.cart)
+    cartItems:CartItem[];
 
 }

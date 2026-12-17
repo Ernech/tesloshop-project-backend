@@ -18,7 +18,7 @@ import { StripeModule } from './stripe/stripe.module';
 import { ShippingAddressModule } from './shipping-address/shipping-address.module';
 import { AdminCustomerModule } from './admin-customer/admin-customer.module';
 import { CacheModule } from '@nestjs/cache-manager';
-import { ShoppingCardModule } from './shopping-card/shopping-card.module';
+import { ShoppingCartModule } from './shopping-card/shopping-cart.module';
 
 @Module({
   imports: [
@@ -76,7 +76,7 @@ import { ShoppingCardModule } from './shopping-card/shopping-card.module';
       ttl: 60 * 1000, 
       max: 100, 
     }),
-    ShoppingCardModule
+    ShoppingCartModule
 
   ],
   providers:[

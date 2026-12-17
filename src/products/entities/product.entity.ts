@@ -3,7 +3,7 @@ import { ApiProperty } from '@nestjs/swagger';
 
 import { ProductImage } from './';
 import { ProductSizeStock } from './product-size-stock.entity';
-import { CardItem } from 'src/shopping-card/entities/card-item.entity';
+import { CartItem } from 'src/shopping-card/entities/cart-item.entity';
 
 @Entity({ name: 'products' })
 @Index('IDX_product_active_gender', ['isActive', 'gender'])
@@ -111,8 +111,8 @@ export class Product {
     images?: ProductImage[];
 
     @ApiProperty()
-    @OneToMany(()=>CardItem,(cardItem)=>cardItem.product,{cascade:true})
-    cardItems:CardItem;
+    @OneToMany(()=>CartItem,(cartItem)=>cartItem.product,{cascade:true})
+    cartItems:CartItem;
 
 
     @BeforeInsert()

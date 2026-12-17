@@ -1,5 +1,5 @@
 
-export enum CardStatus{
+export enum CartStatus{
 
     ACTIVE = 'ACTIVE',
     CONVERTED = 'CONVERTED',
